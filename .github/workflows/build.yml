@@ -96,7 +96,11 @@ jobs:
       - name: Verify mmdb files
         run: |
           cd ./output || exit 1
-          go install -v github.com/maxmind/mmdbverify@latest
+          # Pin the verifier instead of using @latest. mmdbverify v1.1.0 raised its
+          # minimum Go version to 1.26.0 while actions/setup-go installs the Go
+          # version from go.mod with GOTOOLCHAIN=local, so an unpinned @latest made
+          # this step fail whenever mmdbverify needed a newer Go than go.mod had.
+          go install -v github.com/maxmind/mmdbverify@v1.2.0
           for name in $(ls *.mmdb); do
             $(go env GOPATH)/bin/mmdbverify -file ${name}
           done
