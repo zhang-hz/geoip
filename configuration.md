@@ -213,7 +213,7 @@
 ```jsonc
 {
   "type": "dbipCountryMMDB",
-  "action": "remove",                    // 添加 IP 地址
+  "action": "remove",                    // 移除 IP 地址
   "args": {
     "uri": "https://example.com/my.mmdb",
     "wantedList": ["cn", "us", "jp"],    // 只移除名为 cn、us、jp 这三个类别的 IPv4 地址
@@ -265,7 +265,7 @@
 ```jsonc
 {
   "type": "ipinfoCountryMMDB",
-  "action": "remove",                    // 添加 IP 地址
+  "action": "remove",                    // 移除 IP 地址
   "args": {
     "uri": "https://example.com/my.mmdb",
     "wantedList": ["cn", "us", "jp"],    // 只移除名为 cn、us、jp 这三个类别的 IPv4 地址
@@ -419,7 +419,7 @@
 - **type**：（必须）输入格式的名称
 - **action**：（必须）操作类型，值为 `add`（添加 IP 地址）或 `remove`（移除 IP 地址）
 - **args**：（可选）
-  - **country**：（可续）MaxMind GeoLite2 Country CSV location 文件路径（`GeoLite2-Country-Locations-en.csv`），可为本地文件路径或远程 `http`、`https` 文件 URL。
+  - **country**：（可选）MaxMind GeoLite2 Country CSV location 文件路径（`GeoLite2-Country-Locations-en.csv`），可为本地文件路径或远程 `http`、`https` 文件 URL。
   - **ipv4**：（可选）MaxMind GeoLite2 Country IPv4 文件路径（`GeoLite2-Country-Blocks-IPv4.csv`），可为本地文件路径或远程 `http`、`https` 文件 URL。
   - **ipv6**：（可选）MaxMind GeoLite2 Country IPv6 文件路径（`GeoLite2-Country-Blocks-IPv6.csv`），可为本地文件路径或远程 `http`、`https` 文件 URL。
   - **wantedList**：（可选）指定需要的类别/文件。
@@ -512,7 +512,7 @@
 ```jsonc
 {
   "type": "maxmindMMDB",
-  "action": "remove",                    // 添加 IP 地址
+  "action": "remove",                    // 移除 IP 地址
   "args": {
     "uri": "https://example.com/my.mmdb",
     "wantedList": ["cn", "us", "jp"],    // 只移除名为 cn、us、jp 这三个类别的 IPv4 地址
@@ -574,7 +574,7 @@
 - **args**：（可选）
   - **onlyIPType**：（可选）只处理的 IP 地址类型，值为 `ipv4` 或 `ipv6`
 
-> `private` 默认添加或移除的 CIDR 地址，见 [private.go](https://github.com/Loyalsoldier/geoip/blob/HEAD/plugin/special/private.go#L16-L36)
+> `private` 默认添加或移除的 CIDR 地址，见 [private.go](https://github.com/Loyalsoldier/geoip/blob/HEAD/plugin/special/private.go#L22-L51)
 
 ```jsonc
 {
@@ -1083,7 +1083,7 @@
   "args": {
     "outputName": "Country.mmdb",      // 输出文件名为 Country.mmdb
     "overwriteList": ["cn", "google"], // 确保 cn、google 类别最后写入，且 google 比 cn 后写入
-    "onlyIPType": "ipv4"               // 只输出 cn、private 类别的 IPv4 地址
+    "onlyIPType": "ipv4"               // 只输出 IPv4 地址
   }
 }
 ```
@@ -1144,7 +1144,7 @@
 >
 > `wantedList`、`overwriteList`、`excludedList` 三者中，`excludedList` 优先级最高。即：若设置了选项 `excludedList`，最终不会输出存在于 `excludedList` 中的列表。
 
-> 由于本项目软件架构的限制，默认输出的 MMDB 格式文件只包含基本信息（`country` 字段，即国家/地区两位英文字母代号），不包含其他额外信息（如 IP 或 CIDR 所属的国家/地区多语种名称、所属大洲及大洲多语种名称等）。为了跟官方提供的 MMDB 格式文件保持同样丰富的信息（字段），可通过配置选项 `sourceMMDBURI` 来指定 IPInfo 官方 country MMDB 格式文件路径，为本项目生成的 MMDB 格式文件补全缺失的额外信息。
+> 由于本项目软件架构的限制，默认输出的 MMDB 格式文件只包含基本信息（`country_code` 字段，即国家/地区两位英文字母代号），不包含其他额外信息（如 IP 或 CIDR 所属的国家/地区多语种名称、所属大洲及大洲多语种名称等）。为了跟官方提供的 MMDB 格式文件保持同样丰富的信息（字段），可通过配置选项 `sourceMMDBURI` 来指定 IPInfo 官方 country MMDB 格式文件路径，为本项目生成的 MMDB 格式文件补全缺失的额外信息。
 >
 > 只能补全国家/地区类别的额外信息。新增类别不属于国家/地区类别，不存在于 IPInfo 官方 country MMDB 格式文件中，无法补全。
 
@@ -1198,7 +1198,7 @@
   "args": {
     "outputName": "Country.mmdb",      // 输出文件名为 Country.mmdb
     "overwriteList": ["cn", "google"], // 确保 cn、google 类别最后写入，且 google 比 cn 后写入
-    "onlyIPType": "ipv4"               // 只输出 cn、private 类别的 IPv4 地址
+    "onlyIPType": "ipv4"               // 只输出 IPv4 地址
   }
 }
 ```
@@ -1344,7 +1344,7 @@
   "args": {
     "outputName": "Country.mmdb",      // 输出文件名为 Country.mmdb
     "overwriteList": ["cn", "google"], // 确保 cn、google 类别最后写入，且 google 比 cn 后写入
-    "onlyIPType": "ipv4"               // 只输出 cn、private 类别的 IPv4 地址
+    "onlyIPType": "ipv4"               // 只输出 IPv4 地址
   }
 }
 ```
