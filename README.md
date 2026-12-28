@@ -52,8 +52,8 @@ This project releases various formats of GeoIP files automatically every Thursda
 
 本项目对 MaxMind 官方 GeoIP 数据做了如下**修改**和**新增**：
 
-- 中国大陆 IPv4 地址数据使用 [@gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china.txt)
-- 中国大陆 IPv6 地址数据使用 [@gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china6.txt)
+- `geoip:cn`（`GEOIP,CN`）：中国大陆类别，意为「**属于中国大陆且已被 BGP 路由宣告的 IP 地址集合**」，包含的 IP 地址为：[china46.txt](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china46.txt)
+- `geoip:cn-without-bgp`（`GEOIP,CN-WITHOUT-BGP`）：中国大陆特殊类别，意为「**属于中国大陆但未被 BGP 路由宣告的 IP 地址集合**」，详情见[此文档](https://github.com/gaoyifan/china-operator-ip/blob/master/docs/issue-45-fallback-prefixes.md)。此特殊类别包含的 IP 地址为：[china-rir46.txt](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china-rir46.txt) 减去 [china46.txt](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china46.txt)
 - 新增类别（方便有特殊需求的用户使用）：
   - `geoip:cloudflare`（`GEOIP,CLOUDFLARE`）
   - `geoip:cloudfront`（`GEOIP,CLOUDFRONT`）
@@ -64,6 +64,21 @@ This project releases various formats of GeoIP files automatically every Thursda
   - `geoip:telegram`（`GEOIP,TELEGRAM`）
   - `geoip:twitter`（`GEOIP,TWITTER`）
   - `geoip:tor`（`GEOIP,TOR`）
+
+## 适用软件
+
+### 命令行软件
+
+[Nginx](https://nginx.org)、[V2Ray](https://github.com/v2fly/v2ray-core)、[Xray](https://github.com/XTLS/Xray-core)、[Clash](https://github.com/Dreamacro/clash)、[mihomo](https://github.com/MetaCubeX/mihomo/tree/Meta)、[sing-box](https://github.com/SagerNet/sing-box)、[hysteria](https://github.com/HyNetworks/hysteria)、[Trojan-Go](https://github.com/p4gefau1t/trojan-go)、[dae](https://github.com/daeuniverse/dae)
+
+### 图形用户界面（GUI）软件
+
+- **Windows**：[FlClash](https://github.com/concord-net/FlClash)、[clash-party](https://github.com/mihomo-party-org/clash-party)、[clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)、[v2rayN](https://github.com/2dust/v2rayn)、[v2rayA](https://github.com/v2rayA/v2rayA)、[sing-box](https://sing-box.sagernet.org/zh-Hans/docs/clients)
+- **Linux**：[FlClash](https://github.com/concord-net/FlClash)、[clash-party](https://github.com/mihomo-party-org/clash-party)、[clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)、[v2rayN](https://github.com/2dust/v2rayn)、[v2rayA](https://github.com/v2rayA/v2rayA)、[sing-box](https://sing-box.sagernet.org/zh-Hans/docs/clients)
+- **macOS**：[FlClash](https://github.com/concord-net/FlClash)、[clash-party](https://github.com/mihomo-party-org/clash-party)、[clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)、[ClashMac](https://github.com/666OS/ClashMac)、[v2rayN](https://github.com/2dust/v2rayn)、[v2rayA](https://github.com/v2rayA/v2rayA)、[sing-box](https://sing-box.sagernet.org/zh-Hans/docs/clients)、[Surge](https://nssurge.com)
+- **iOS** / **iPadOS**：[Shadowrocket](https://apps.apple.com/us/app/id932747118)、[Quantumult X](https://apps.apple.com/us/app/id1443988620)、[Loon](https://apps.apple.com/us/app/id1373567447)、[Stash](https://apps.apple.com/us/app/id1596063349)、[Surge](https://nssurge.com)、[sing-box](https://sing-box.sagernet.org/zh-Hans/docs/clients)、[Clash（非官方原版）](https://apps.apple.com/us/app/id6794257189)
+- **Android**：[FlClash](https://github.com/concord-net/FlClash)、[ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid)、[sing-box](https://sing-box.sagernet.org/zh-Hans/docs/clients)
+- **OpenWrt**：[OpenClash](https://github.com/vernesong/OpenClash)、[openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)、[openwrt-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)、[OpenWrt-nikki](https://github.com/nikkinikki-org/OpenWrt-nikki)、[OpenWrt-momo](https://github.com/nikkinikki-org/OpenWrt-momo)
 
 ## 下载地址与使用方法
 
@@ -80,9 +95,9 @@ This project releases various formats of GeoIP files automatically every Thursda
 ### V2Ray dat 使用方法
 
 <details>
-  <summary>点击查看在 <b>V2Ray</b> 和 <b>Xray-core</b> 中的使用方法</summary>
+  <summary>点击查看在 <b>V2Ray</b> 和 <b>Xray</b> 中的使用方法</summary>
   <br/>
-  <p>需要先下载 <code>.dat</code> 格式文件，并放置在程序目录内。</p>
+  <p>需要先下载 <code>.dat</code> 格式文件，并放置在相应的目录内。</p>
 
 ```json
 "routing": {
@@ -122,8 +137,15 @@ This project releases various formats of GeoIP files automatically every Thursda
 
 ```yaml
 geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
 geox-url:
   geoip: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip.dat"
+
+rules:
+  - GEOIP,PRIVATE,policy,no-resolve
+  - GEOIP,FACEBOOK,policy
+  - GEOIP,CN,policy,no-resolve
 ```
 
 </details>
@@ -171,7 +193,7 @@ proxy(geoip:us)
 
 ### V2Ray dat 下载地址
 
-> 适用于 [V2Ray](https://github.com/v2fly/v2ray-core)、[Xray-core](https://github.com/XTLS/Xray-core)、[mihomo](https://github.com/MetaCubeX/mihomo/tree/Meta)、[hysteria](https://github.com/apernet/hysteria)、[Trojan-Go](https://github.com/p4gefau1t/trojan-go)、[dae](https://github.com/daeuniverse/dae)。
+> 适用于 [V2Ray](https://github.com/v2fly/v2ray-core)、[Xray](https://github.com/XTLS/Xray-core)、[mihomo](https://github.com/MetaCubeX/mihomo/tree/Meta)、[hysteria](https://github.com/HyNetworks/hysteria)、[Trojan-Go](https://github.com/p4gefau1t/trojan-go)、[dae](https://github.com/daeuniverse/dae)。
 
 > 此 dat 格式文件不能用于 Nginx。
 
@@ -183,7 +205,7 @@ proxy(geoip:us)
 - **geoip.dat.sha256sum**：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/geoip.dat.sha256sum](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/geoip.dat.sha256sum)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip.dat.sha256sum](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip.dat.sha256sum)
-- **geoip-only-cn-private.dat**（精简版 GeoIP，只包含 `geoip:cn` 和 `geoip:private`）：
+- **geoip-only-cn-private.dat**（精简版 GeoIP，只包含 `geoip:cn`、`geoip:cn-without-bgp` 和 `geoip:private`）：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/geoip-only-cn-private.dat](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/geoip-only-cn-private.dat)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip-only-cn-private.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip-only-cn-private.dat)
 - **geoip-only-cn-private.dat.sha256sum**：
@@ -201,6 +223,12 @@ proxy(geoip:us)
 - **cn.dat.sha256sum**：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn.dat.sha256sum](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn.dat.sha256sum)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn.dat.sha256sum](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn.dat.sha256sum)
+- **cn-without-bgp.dat**（精简版 GeoIP，只包含 `geoip:cn-without-bgp`）：
+  - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn-without-bgp.dat](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn-without-bgp.dat)
+  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn-without-bgp.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn-without-bgp.dat)
+- **cn-without-bgp.dat.sha256sum**：
+  - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn-without-bgp.dat.sha256sum](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/cn-without-bgp.dat.sha256sum)
+  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn-without-bgp.dat.sha256sum](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/cn-without-bgp.dat.sha256sum)
 - **private.dat**（精简版 GeoIP，只包含 `geoip:private`）：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/private.dat](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/private.dat)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/private.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/private.dat)
@@ -303,9 +331,18 @@ rules:
 
 ```yaml
 geodata-mode: false
+geo-auto-update: true
+geo-update-interval: 24
 geox-url:
   mmdb: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb"
   asn: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/GeoLite2-ASN.mmdb"
+
+rules:
+  - GEOIP,PRIVATE,policy,no-resolve
+  - GEOIP,FACEBOOK,policy
+  - GEOIP,CN,policy,no-resolve
+  - IP-ASN,13335,policy
+  - IP-ASN,9808,policy,no-resolve
 ```
 
 </details>
@@ -364,21 +401,21 @@ GEOIP,CN,policy,no-resolve
 
 > 适用于 [Nginx](https://nginx.org)，需要配合 [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module) 模块使用。
 
-> 本项目生成的 mmdb 格式文件中，**国家/地区**类别保留了 `Continent` 和 `Country` 里的所有字段，**新增类别**和 **`GEOIP,PRIVATE` 类别**只保留了 `Country` 里的 `iso_code`（两位英文字母表示的国家/地区代号）字段。关于 Maxmind 官方 `GeoIP2-Country.mmdb` 和 `GeoLite2-Country.mmdb` 数据文件的完整字段，请[查看代码](https://github.com/oschwald/geoip2-golang/blob/a9959b6a43cbc416aeec2e121befd0f621e68a3f/models.go#L496-L515)。
+> 本项目生成的 mmdb 格式文件中，**国家/地区**类别保留了 `Continent` 和 `Country` 里的所有字段，**新增类别**、**`GEOIP,CN-WITHOUT-BGP` 类别**和 **`GEOIP,PRIVATE` 类别**只保留了 `Country` 里的 `iso_code`（两位英文字母表示的国家/地区代号）字段。关于 Maxmind 官方 `GeoIP2-Country.mmdb` 和 `GeoLite2-Country.mmdb` 数据文件的完整字段，请[查看代码](https://github.com/oschwald/geoip2-golang/blob/32e0ee0e5a9b8ea71e7e2a3cfa552552a86fcdf0/models.go#L519-L538)。
 
-- **Country-without-asn.mmdb**（传统版 GeoIP，只包含国家/地区类别和 `GEOIP,PRIVATE` 类别，不包含上述新增类别。建议优先使用）：
+- **Country-without-asn.mmdb**（传统版 GeoIP，只包含国家/地区类别、`GEOIP,CN-WITHOUT-BGP` 类别和 `GEOIP,PRIVATE` 类别，不包含上述新增类别。建议优先使用）：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-without-asn.mmdb](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-without-asn.mmdb)
 - **Country-without-asn.mmdb.sha256sum**：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb.sha256sum](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb.sha256sum)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-without-asn.mmdb.sha256sum](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-without-asn.mmdb.sha256sum)
-- **Country.mmdb**（增强版 GeoIP，包含国家/地区类别、`GEOIP,PRIVATE` 类别，以及上述新增类别。但由于 MaxMind mmdb 格式限制，部分国家/地区类别的 IP 地址数据不如上述 **Country-without-asn.mmdb** 准确）：
+- **Country.mmdb**（增强版 GeoIP，包含国家/地区类别、`GEOIP,CN-WITHOUT-BGP` 类别和 `GEOIP,PRIVATE` 类别，以及上述新增类别。由于 MaxMind mmdb 格式限制，在新增类别中的 IP 地址不会同时出现在国家/地区类别中。如不需要上述新增类别，建议优先使用 **Country-without-asn.mmdb**）：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb)
 - **Country.mmdb.sha256sum**：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb.sha256sum](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb.sha256sum)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb.sha256sum](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb.sha256sum)
-- **Country-only-cn-private.mmdb**（精简版 GeoIP，只包含 `GEOIP,CN` 和 `GEOIP,PRIVATE`）：
+- **Country-only-cn-private.mmdb**（精简版 GeoIP，只包含 `GEOIP,CN`、`GEOIP,CN-WITHOUT-BGP` 和 `GEOIP,PRIVATE`）：
   - [https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-only-cn-private.mmdb](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-only-cn-private.mmdb)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-only-cn-private.mmdb](https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country-only-cn-private.mmdb)
 - **Country-only-cn-private.mmdb.sha256sum**：
@@ -983,7 +1020,7 @@ These two concepts in configuration file `config.json` are notable: `input` and 
 - **singboxSRS**：sing-box SRS 数据格式（`geoip-cn.srs`）
 - **clashRuleSetClassical**：[classical 类型的 Clash RuleSet](https://wiki.metacubex.one/config/rule-providers/content/#classical)
 - **clashRuleSet**：[ipcidr 类型的 Clash RuleSet](https://wiki.metacubex.one/config/rule-providers/content/#ipcidr)
-- **surgeRuleSet**：[Surge RuleSet](https://manual.nssurge.com/rule/ruleset.html)
+- **surgeRuleSet**：[Surge RuleSet](https://manual.nssurge.com/rules/ruleset.html)
 
 支持的 `output` 输出格式：
 
@@ -998,7 +1035,7 @@ These two concepts in configuration file `config.json` are notable: `input` and 
 - **singboxSRS**：sing-box SRS 数据格式（`geoip-cn.srs`）
 - **clashRuleSetClassical**：[classical 类型的 Clash RuleSet](https://wiki.metacubex.one/config/rule-providers/content/#classical)
 - **clashRuleSet**：[ipcidr 类型的 Clash RuleSet](https://wiki.metacubex.one/config/rule-providers/content/#ipcidr)
-- **surgeRuleSet**：[Surge RuleSet](https://manual.nssurge.com/rule/ruleset.html)
+- **surgeRuleSet**：[Surge RuleSet](https://manual.nssurge.com/rules/ruleset.html)
 
 ### 注意事项
 
